@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import "./App.css";
+import "./Home.css";
 
-function App() {
+function Home() {
   const [vehicle, setVehicle] = useState("");
   const [number, setNumber] = useState("");
 
@@ -144,4 +144,4 @@ function App() {
   );
 }
 
-export default App;
+export default Home;
