@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="background" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b7778"/>
+      <stop offset="1" stop-color="#123c42"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="12" y1="32" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e7f5f3"/>
+    </linearGradient>
+    <filter id="shadow" x="6" y="27" width="52" height="32" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dy="2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#background)"/>
+  <path d="M5 22C13 10 25 5 38 6" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M19 18v15" fill="none" stroke="#a8e7d8" stroke-linecap="round" stroke-width="5"/>
+  <g transform="rotate(-17 35 18)">
+    <rect x="20" y="14" width="34" height="8" rx="4" fill="#f7fffd"/>
+    <path d="M29 14h5v8h-5zm11 0h5v8h-5z" fill="#159b99"/>
+  </g>
+  <circle cx="19" cy="33" r="3" fill="#fff"/>
+  <g filter="url(#shadow)">
+    <rect x="10" y="33" width="44" height="20" rx="5" fill="url(#plate)"/>
+    <path d="M10 38a5 5 0 0 1 5-5h3v20h-3a5 5 0 0 1-5-5z" fill="#174fbd"/>
+    <text x="35" y="47.5" fill="#123c42" font-family="Arial,sans-serif" font-size="12" font-weight="800" letter-spacing=".5" text-anchor="middle">GF</text>
+  </g>
+  <path d="M23 57h18" stroke="#a8e7d8" stroke-linecap="round" stroke-opacity=".65" stroke-width="2"/>
+</svg>

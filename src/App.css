@@ -1,0 +1,250 @@
+
+/* GLOBAL CSS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f7f7;
+}
+
+/* MAIN PAGE */
+
+.vehicle-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+/* MAIN CARD */
+
+.vehicle-card {
+  width: 100%;
+  max-width: 520px;
+  min-height: 500px;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 1px solid #e8eeee;
+}
+
+/* HEADING */
+
+.vehicle-title {
+  color: #123c42;
+  font-size: 27px;
+  font-weight: 800;
+ 
+  margin-bottom: 20px;
+}
+
+
+
+/* VEHICLE SELECTION */
+
+.vehicle-options {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.vehicle-option {
+  width: 180px;
+  height: 150px;
+  padding: 0;
+  border: 2px solid #e0eaea;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.vehicle-option:hover {
+  transform: translateY(-4px);
+  border-color: #159b99;
+  box-shadow: 0 6px 15px rgba(21, 155, 153, 0.12);
+}
+
+.vehicle-option.selected {
+  border: 3px solid #159b99;
+  background: #eafafa;
+  box-shadow: 0 4px 15px rgba(21, 155, 153, 0.15);
+}
+
+.vehicle-option img {
+  width: 100%;
+  height: 120px;
+  
+}
+
+.vehicle-option h3 {
+  margin: 7px 0;
+  font-size: 15px;
+  color: #176b72;
+  font-weight: 700;
+}
+
+/* NUMBER PLATE LABEL */
+
+.plate-label {
+  display: block;
+  text-align: left;
+  margin-bottom: 8px;
+  color: #344b50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* NUMBER PLATE */
+
+.number-plate {
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  border: 4px solid #222222;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.08);
+  margin-top: 40px;
+}
+
+.plate-ind {
+  height: 100%;
+  width: 45px;
+  background: #174fbd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.plate-ind span {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 2px;
+}
+
+.number-plate input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #171717;
+  text-transform: uppercase;
+}
+
+.number-plate input::placeholder {
+  color: #a3a3a3;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+
+
+/* ENTRY BUTTON */
+
+.entry-button {
+  width: 65%;
+  height: 54px;
+  margin-top: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #159b99;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.entry-button:hover {
+  background: #107b7a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(21, 155, 153, 0.2);
+}
+
+.entry-button:active {
+  transform: scale(0.98);
+}
+
+.entry-button span {
+  margin-left: 10px;
+  font-size: 22px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.vehicle-option:focus-visible,
+.entry-button:focus-visible {
+  outline: 3px solid #174fbd;
+  outline-offset: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+  .vehicle-page {
+    padding: 20px 12px;
+  }
+
+  .vehicle-card {
+    padding: 24px 16px;
+    min-height: 0;
+  }
+
+  .vehicle-title {
+    font-size: 24px;
+  }
+
+  .vehicle-options {
+    gap: 12px;
+  }
+
+  .vehicle-option {
+    width: 50%;
+    height: 140px;
+  }
+
+  .vehicle-option img {
+    height: 100px;
+  }
+
+  .number-plate {
+    height: 65px;
+  }
+
+  .number-plate input {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .number-plate input::placeholder {
+    font-size: 13px;
+  }
+
+  .entry-button {
+    width: 85%;
+  }
+}
