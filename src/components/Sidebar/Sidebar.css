@@ -1,0 +1,209 @@
+.gateflow-sidebar {
+  --sidebar-text: #FFFFFF;
+  --sidebar-muted: #0e0e0f;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: 272px;
+  padding: 25px 16px 20px;
+  overflow-y: auto;
+  color: var(--sidebar-text);
+  background: #ffff;
+  border-right: 1px solid #e6eeee;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.gateflow-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 9px 23px;
+  color: inherit;
+  border-bottom: 1px solid #edf2f2;
+  text-decoration: none;
+}
+
+.gateflow-brand__mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.gateflow-brand__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  
+}
+
+.gateflow-brand__copy strong {
+  color: #18383b;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.gateflow-brand__copy small {
+  margin-top: 2px;
+  color: var(--sidebar-muted);
+  font-size: 15px;
+  letter-spacing: 0.045em;
+}
+
+.gateflow-sidebar__section-label {
+  margin: 22px 0 9px;
+  padding: 0 11px;
+  color: #87999b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.gateflow-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.gateflow-nav__link {
+  position: relative;
+  display: flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: #53696b;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.gateflow-nav__link:hover {
+  color: #1c4748;
+  background: #f4f8f8;
+  border-color: #edf2f2;
+}
+
+.gateflow-nav__link.is-active {
+  color: #17635e;
+  background: #eaf5f3;
+  border-color: #d9ebe8;
+  box-shadow: inset 3px 0 #1b9287;
+}
+
+.gateflow-nav__link.is-active svg {
+  color: #16877d;
+}
+
+.gateflow-nav__link svg {
+  flex: 0 0 auto;
+  color: #809496;
+  transition: color 160ms ease;
+}
+
+.gateflow-nav__link:hover svg {
+  color: #3c7773;
+}
+
+.gateflow-main {
+  min-height: 100vh;
+  margin-left: 272px;
+}
+
+.page-placeholder {
+  padding: 62px clamp(24px, 5vw, 72px);
+  background: #f4f8f8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page-placeholder__eyebrow {
+  margin-bottom: 10px;
+  color: #188e84;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.page-placeholder h1 {
+  color: #17383d;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.page-placeholder p {
+  margin-top: 10px;
+  color: #718488;
+  font-size: 14px;
+}
+
+.gateflow-sidebar a:focus-visible {
+  outline: 2px solid #188c82;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .gateflow-sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 14px 14px 12px;
+    overflow: visible;
+  }
+
+  .gateflow-brand {
+    padding: 0 3px 13px;
+    border-bottom: 0;
+  }
+
+  .gateflow-brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gateflow-sidebar__section-label {
+    display: none;
+  }
+
+  .gateflow-nav {
+    display: flex;
+    gap: 6px;
+    margin: 0 -2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gateflow-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gateflow-nav__link {
+    min-height: 42px;
+    flex: 0 0 auto;
+    gap: 8px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .gateflow-main {
+    min-height: calc(100vh - 106px);
+    margin-left: 0;
+  }
+
+  .page-placeholder {
+    padding: 38px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gateflow-nav__link {
+    transition: none;
+  }
+}

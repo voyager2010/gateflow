@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import "./Home.css";
 
 function Home() {
@@ -54,7 +55,9 @@ function Home() {
   };
 
   return (
-    <div className="vehicle-page">
+    <div className="gateflow-shell">
+      <Sidebar />
+      <main className="gateflow-main vehicle-page">
       <Toaster
         position="top-center"
         toastOptions={{
@@ -139,7 +142,7 @@ function Home() {
         </form>
 
       </div>
-
+      </main>
     </div>
   );
 }
