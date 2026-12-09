@@ -4,6 +4,8 @@ import toast, { Toaster } from "react-hot-toast";
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import "./Home.css";
 
+const VEHICLE_ENTRIES_KEY = "gateflow_vehicle_entries";
+
 function Home() {
   const [vehicle, setVehicle] = useState("");
   const [number, setNumber] = useState("");
@@ -46,9 +48,29 @@ function Home() {
       return;
     }
 
-    toast.success(
-      `Vehicle entry successful! ${vehicle}: ${formattedNumber}`
-    );
+    try {
+      const savedEntries = localStorage.getItem(VEHICLE_ENTRIES_KEY);
+      const entries = savedEntries ? JSON.parse(savedEntries) : [];
+
+      if (!Array.isArray(entries)) {
+        throw new Error("Saved vehicle entries are not a list.");
+      }
+
+      entries.push({
+        vehicleType: vehicle,
+        vehicleNumber: formattedNumber,
+        entryTime: new Date().toISOString(),
+        status: "Parked",
+      });
+
+      localStorage.setItem(VEHICLE_ENTRIES_KEY, JSON.stringify(entries));
+    } catch (error) {
+      console.error("Failed to save vehicle entry:", error);
+      toast.error("Could not save vehicle entry. Please try again.");
+      return;
+    }
+
+    toast.success(`Vehicle entry successful! ${vehicle}: ${formattedNumber}`);
 
     setVehicle("");
     setNumber("");
